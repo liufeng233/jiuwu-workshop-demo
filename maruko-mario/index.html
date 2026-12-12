@@ -22,7 +22,7 @@ canvas{background:#8fd3f4;width:100vw;height:100dvh;display:block}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv" width="960" height="540"></canvas>
-<div id="hud"></div><div id="mode"><a href="./?v=9">完整关卡</a><a href="./?auto=1&v=8">卡面自动跑</a></div><div id="levels"></div><div id="bm" title="静音 (M)">🔊</div>
+<div id="hud"></div><div id="mode"><a href="./?v=10">完整关卡</a><a href="./?auto=1&v=10">卡面自动跑</a></div><div id="levels"></div><div id="bm" title="静音 (M)">🔊</div>
 <div class="btn" id="bl" aria-label="左移"><svg viewBox="0 0 24 24"><path d="M17 3 L7 12 L17 21 L17 16 L12 12 L17 8 Z" fill="#fff3d6" stroke="#4a2a18" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="cap">左</span></div><div class="btn" id="bd" aria-label="蹲下"><svg viewBox="0 0 24 24"><path d="M3 7 L12 17 L21 7 L16 7 L12 12 L8 7 Z" fill="#fff3d6" stroke="#4a2a18" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="cap">蹲</span></div><div class="btn" id="br" aria-label="右移"><svg viewBox="0 0 24 24"><path d="M7 3 L17 12 L7 21 L7 16 L12 12 L7 8 Z" fill="#fff3d6" stroke="#4a2a18" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="cap">右</span></div><div class="btn" id="bj" aria-label="跳跃">跳</div>
 <div id="msg"><h1 id="mt"></h1><p id="ms"></p><button id="msgbtn" onclick="msgAction()">再来一局</button></div>
 </div>
@@ -85,25 +85,89 @@ function gridMap(len,pits){const g=Array.from({length:ROWS},()=>Array(len).fill(
  const row=(x0,x1,y,c)=>{for(let x=x0;x<=x1;x++)put(x,y,c);};
  const cherries=(x0,n,y)=>{for(let i=0;i<n;i++)put(x0+i,y,'o');};
  return{g,put,row,cherries,done:()=>g.map(r=>r.join(''))};}
-function map12(){const m=gridMap(136,[[42,43],[55,56],[82,84],[104,106]]);
- m.put(14,9,'S');m.put(14,8,'S'); // empty barrel cognition
- // teaching brick row: B D(pudding) B R(curry) B
- 'BDBRB'.split('').forEach((c,i)=>m.put(20+i,6,c));m.cherries(20,5,4);
- m.put(30,9,'X');m.put(35,9,'X');m.cherries(28,7,7);
- m.row(44,52,6,'S');m.cherries(45,7,4);m.put(46,9,'P');m.put(46,8,'P');
- m.row(57,65,6,'S');m.put(60,9,'P');m.put(60,8,'P');m.cherries(58,7,4);
- m.put(48,3,'H');m.put(66,9,'E');m.put(70,9,'C');m.put(72,6,'D');m.cherries(68,8,7);
- // crates stairs + enemies
- m.put(76,9,'S');m.put(77,9,'S');m.put(77,8,'S');m.put(78,9,'S');m.put(78,8,'S');m.put(78,7,'S');
- m.put(80,9,'E');m.put(87,9,'P');m.put(87,8,'P');m.put(90,9,'K');
- m.put(93,9,'E');m.put(96,9,'E');m.put(99,9,'E');m.cherries(88,12,6);
- m.row(100,102,6,'B');m.put(101,6,'R');
- m.put(109,9,'P');m.put(109,8,'P');m.put(112,9,'K');m.put(116,9,'X');m.put(119,9,'E');
- m.cherries(108,12,7);m.put(121,4,'T');m.row(120,122,6,'S');
- m.put(88,3,'T');m.put(47,5,'T');
- m.put(126,9,'S');m.put(127,9,'S');m.put(127,8,'S');m.put(128,9,'S');m.put(128,8,'S');m.put(128,7,'S');
- m.cherries(124,8,5);m.put(132,9,'G');return m.done();}
-function map13(){const m=gridMap(146,[[90,93],[112,114]]);
+function map11(){const m=gridMap(248,[[64,65],[78,80],[93,96],[107,109],[150,151],[186,188],[222,223]]);
+ // first half: original benchmark map verbatim (goal removed, continues into new half)
+ for(let y=0;y<ROWS;y++){const r=FULL_MAP[y]||'';
+  for(let x=0;x<r.length;x++){const c=r[x];if(c!==' '&&c!=='G')m.put(x,y,c);}}
+ // J 住宅街下行台阶+飞怪巡逻，樱桃斜线
+ m.put(126,9,'S');m.put(128,8,'S');m.put(130,7,'S');m.put(132,4,'F');
+ m.cherries(126,7,6);m.put(136,9,'E');m.put(140,9,'K');
+ // K 双塔：两座石塔高低错，塔顶砖阵，塔间地面刺怪
+ m.put(144,9,'S');m.put(144,8,'S');m.put(144,7,'S');
+ m.put(148,9,'X');
+ m.put(153,9,'S');m.put(153,8,'S');'B?B'.split('').forEach((c,i)=>m.put(143+i,4,c));
+ m.cherries(150,3,7);m.put(156,9,'C');
+ // L 砖桥长廊：y6砖桥下巡逻队，桥上樱桃线，桥尾隐藏砖
+ m.row(160,170,6,'B');m.put(165,6,'?');m.cherries(161,8,4);
+ m.put(162,9,'E');m.put(166,9,'E');m.put(170,9,'X');m.put(173,3,'H');
+ // M 移动平台过4格坑（plats在build中），坑后龟+巡逻
+ m.cherries(186,4,6);m.put(192,9,'K');m.put(196,9,'E');m.put(200,9,'E');
+ // N 阶梯金字塔登顶印章，另一侧下行
+ m.put(204,9,'S');m.put(205,9,'S');m.put(205,8,'S');
+ m.put(206,9,'S');m.put(206,8,'S');m.put(206,7,'S');
+ m.put(207,9,'S');m.put(207,8,'S');m.put(207,7,'S');m.put(207,6,'S');
+ m.put(208,9,'S');m.put(208,8,'S');m.put(208,7,'S');
+ m.put(209,9,'S');m.put(209,8,'S');m.put(210,9,'S');
+ m.cherries(204,7,4);m.put(212,9,'F');m.put(216,9,'X');
+ // O 终段：砖阵错层+3格坑+校门前台阶
+ 'B?B?B'.split('').forEach((c,i)=>m.put(218+i,6,c));m.cherries(218,5,4);
+ m.cherries(222,3,7);m.put(227,9,'E');m.put(231,9,'K');
+ m.put(235,9,'S');m.put(236,9,'S');m.put(236,8,'S');
+ m.put(237,9,'S');m.put(237,8,'S');m.put(237,7,'S');
+ m.cherries(234,6,5);m.put(244,9,'G');return m.done();}
+function map12(){const m=gridMap(256,[[47,49],[86,88],[196,198],[235,236]]);
+ // 1-2 商店街跑腿 — 差异化重做：遮阳棚高低错层+货箱墙+棚桥过坑，与1-1平地砖阵节奏完全不同
+ // A 店门口货箱台阶→低遮阳棚（y7）→跳下，棚下藏樱桃
+ m.put(7,9,'S');m.put(8,9,'S');m.put(8,8,'S');
+ m.row(10,15,7,'S');m.cherries(11,4,5);m.cherries(11,4,9);
+ m.put(18,9,'E');
+ // B 咖喱教学：布丁砖与咖喱砖被货箱墙隔开，刺怪在墙后当靶子
+ m.put(21,6,'D');m.put(23,9,'S');m.put(23,8,'S');m.put(23,7,'S');
+ m.put(26,6,'R');m.put(30,9,'X');m.cherries(28,5,7);
+ // C 高遮阳棚（y6）罩木桶花，棚顶印章；棚后货箱下行
+ m.row(34,38,6,'S');m.put(36,9,'P');m.put(36,3,'T');m.cherries(34,5,4);
+ m.put(41,9,'S');m.put(41,8,'S');m.put(42,9,'S');m.put(44,9,'E');
+ // D 棚桥过3格坑，落点木桶花+刺怪双守（贴脸压制或咖喱清）
+ m.row(46,50,7,'S');m.cherries(47,3,5);
+ m.put(53,9,'P');m.put(56,9,'S');m.put(58,9,'X');
+ // E 货箱登高→最高遮阳棚（y5）长棚跑，棚下地面线木桶花
+ m.put(61,9,'S');m.put(61,8,'S');m.put(62,9,'S');m.put(62,8,'S');m.put(62,7,'S');
+ m.row(64,71,5,'S');m.cherries(65,6,3);m.put(67,9,'P');m.put(70,9,'C');
+ // F 检查点后：双层货箱墙翻越，墙后缩壳龟
+ m.put(74,9,'S');m.put(74,8,'S');m.put(75,9,'S');m.put(75,8,'S');m.put(75,7,'S');
+ m.put(78,9,'K');m.put(81,9,'E');m.cherries(79,5,7);
+ // G 断棚跳坑：低棚（y7）起跳过3格坑，空中樱桃弧
+ m.row(83,85,7,'S');m.put(84,4,'H');m.cherries(86,3,6);
+ m.put(91,9,'P');m.put(94,9,'E');
+ // H 缩壳串杀巷：货箱墙围出直巷，龟+三巡逻一线，踢壳串杀
+ m.put(97,9,'K');m.put(100,9,'E');m.put(103,9,'E');m.put(106,9,'E');
+ m.row(98,107,6,'S');m.cherries(99,8,4);
+ m.put(109,6,'R');m.put(110,9,'X');
+ // I 终段：4格坑上双段遮阳棚错层（y7→y6），棚下无路必须走棚顶
+ m.row(109,112,7,'S');m.row(117,120,6,'S');m.cherries(112,6,4);
+ m.put(121,9,'E');
+ m.put(126,9,'S');m.put(127,9,'S');m.put(127,8,'S');m.cherries(125,5,7);
+ // J 货箱迷宫：高低货箱墙交替翻越，墙顶樱桃
+ m.put(134,9,'S');m.put(134,8,'S');m.put(138,9,'S');
+ m.put(142,9,'S');m.put(142,8,'S');m.put(142,7,'S');m.put(146,9,'E');
+ m.cherries(134,10,5);m.put(150,4,'T');
+ // K 遮阳棚阶梯登高（y7→y6→y5），棚下木桶花守地面线
+ m.row(152,156,7,'S');m.row(158,162,6,'S');m.row(164,169,5,'S');
+ m.cherries(153,14,3);m.put(160,9,'P');m.put(166,9,'P');m.put(172,9,'C');
+ // L 咖喱靶场：刺怪三连+货箱掩体，咖喱砖补给
+ m.put(176,6,'R');m.put(180,9,'X');m.put(183,9,'S');m.put(186,9,'X');
+ m.put(189,9,'S');m.put(192,9,'X');m.cherries(178,12,7);
+ // M 棚桥过4格坑+落点缩壳串杀巷（棚顶线）
+ m.row(194,195,7,'S');m.row(199,201,7,'S');m.cherries(196,4,5);
+ m.put(203,9,'K');m.put(206,9,'E');m.put(209,9,'E');m.put(212,9,'P');
+ // N 双层棚错层下行（y5→y6→y7），印章藏低棚端
+ m.row(215,219,5,'S');m.row(221,225,6,'S');m.row(227,231,7,'S');
+ m.cherries(216,13,3);m.put(231,4,'T');m.put(233,9,'E');
+ // O 终段货箱台阶+电车牌
+ m.put(238,9,'S');m.put(239,9,'S');m.put(239,8,'S');
+ m.put(240,9,'S');m.put(240,8,'S');m.put(240,7,'S');
+ m.cherries(237,6,5);m.put(244,9,'K');m.put(252,9,'G');return m.done();}
+function map13(){const m=gridMap(266,[[90,93],[112,114],[169,171],[205,206],[239,241]]);
  // rooftop teaching stairs
  m.row(12,15,8,'S');m.row(16,24,6,'S');m.cherries(17,7,4);
  m.put(28,9,'X');m.put(32,9,'E');m.put(36,9,'X');m.put(40,9,'E');m.cherries(27,12,7);
@@ -116,16 +180,36 @@ function map13(){const m=gridMap(146,[[90,93],[112,114]]);
  m.row(78,89,6,'S');m.row(94,104,7,'S');m.cherries(80,9,4);m.cherries(95,8,5);
  m.put(84,4,'F');m.put(99,4,'F');m.put(82,9,'E');m.put(88,9,'X');m.put(97,9,'E');
  m.row(106,111,6,'S');m.row(115,124,6,'S');m.cherries(107,5,4);m.cherries(116,8,4);
- m.put(109,9,'K');m.put(118,9,'X');m.put(121,9,'E');m.put(110,3,'T');
- m.put(56,3,'T');m.put(130,5,'T');m.row(128,132,7,'S');
+ m.put(109,9,'K');m.put(118,9,'X');m.put(121,9,'E');
+ m.put(56,3,'T');m.row(128,132,7,'S');
  m.put(126,9,'E');m.cherries(126,10,7);
- m.put(136,8,'S');m.put(137,9,'S');m.cherries(134,7,5);m.put(142,9,'G');return m.done();}
+ m.put(136,8,'S');m.put(137,9,'S');m.cherries(134,7,5);
+ // J 高屋顶线（y4）长跑，地面线跳蛙+刺怪
+ m.row(142,152,6,'S');m.row(154,163,4,'S');m.cherries(155,8,2);
+ m.put(146,9,'J');m.put(150,9,'X');m.put(158,9,'E');m.put(162,9,'K');
+ // K 屋顶断口4格坑，坑上樱桃弧，落点低屋顶
+ m.row(164,167,6,'S');m.cherries(168,4,4);m.row(172,180,7,'S');
+ m.put(176,9,'P');m.put(183,9,'C');m.cherries(173,7,5);
+ // L 双层分叉二段：上层无敌糖隐砖，下层咖喱砖+木桶花
+ m.row(186,195,6,'S');m.put(190,3,'I');m.cherries(187,7,4);
+ m.put(189,9,'P');m.put(193,9,'X');m.put(197,6,'D');
+ // M 跳蛙借力段：地面跳蛙+高台印章
+ m.put(201,9,'J');m.row(203,204,7,'S');m.cherries(205,3,5);
+ m.row(208,216,6,'S');m.put(212,3,'T');m.put(210,9,'E');m.put(214,4,'F');
+ // N 瓦屋顶波浪：y6→y7→y6→y5错层，蝙蝠干扰
+ m.row(219,224,7,'S');m.row(226,231,6,'S');m.row(233,237,5,'S');
+ m.cherries(220,15,3);m.put(228,3,'F');m.put(222,9,'K');m.put(230,9,'X');
+ // O 终段：4格坑棚桥式屋顶+巴士站台阶
+ m.row(236,238,7,'S');m.row(242,244,7,'S');m.cherries(238,4,5);
+ m.put(246,9,'E');m.put(250,9,'J');m.put(254,4,'T');
+ m.put(256,9,'S');m.put(257,9,'S');m.put(257,8,'S');m.cherries(255,5,6);
+ m.put(262,9,'G');return m.done();}
 function mapCardB(){const m=gridMap(44,[[35,37]]);
  m.row(6,9,8,'S');m.row(10,20,6,'S');m.put(14,3,'N');m.cherries(11,8,4);
  m.row(21,34,6,'S');m.put(24,5,'E');m.put(28,5,'E');m.put(31,4,'F');m.put(33,5,'E');
  m.cherries(22,11,4);m.row(38,43,7,'S');m.put(41,8,'G');return m.done();}
 const LEVELS=[
- {id:'1-1',name:'上学路',map:FULL_MAP,goal:'清水小学校',win:'到学校啦！',plats:true,
+ {id:'1-1',name:'上学路',map:map11(),goal:'清水小学校',win:'到学校啦！',plats:true,
   extra:m=>{}},
  {id:'1-2',name:'商店街跑腿',map:map12(),goal:'商店街电车牌',win:'跑腿完成！',dusk:true},
  {id:'1-3',name:'巷弄与瓦屋顶',map:map13(),goal:'巷口巴士站',win:'赶上巴士啦！',roof:true}];
@@ -169,9 +253,10 @@ function build(){
   else if(c==='G')tiles.push({x,y,c});
  }
  if(!AUTO&&levelIdx===0){plats.push({x:63*T,y:8*T,w:3*T,h:14,ax:63.5*T,range:1.6*T,ph:0,dx:0});
- plats.push({x:93*T,y:8*T,w:3*T,h:14,ax:94.5*T,range:1.8*T,ph:2,dx:0});}
+ plats.push({x:93*T,y:8*T,w:3*T,h:14,ax:94.5*T,range:1.8*T,ph:2,dx:0});
+ plats.push({x:186*T,y:8*T,w:3*T,h:14,ax:187.5*T,range:1.8*T,ph:1,dx:0});}
  if(!AUTO&&levelIdx===0){tiles.push({x:60,y:9,c:'C'});
-  for(const sx of [24,66,104])items.push({x:sx*T+6,y:2*T+6,w:24,h:24,type:'stamp',sx,vx:0,vy:0,still:true});}
+  for(const sx of [24,146,207])items.push({x:sx*T+6,y:2*T+6,w:24,h:24,type:'stamp',sx,vx:0,vy:0,still:true});}
 }
 let fireballs=[];
 function spawn(){p={x:2*T,y:8*T,w:26,h:42,vx:0,vy:0,face:1,big:false,ground:false,coyote:0,jbuf:0,inv:0,anim:0,
@@ -324,7 +409,7 @@ function hurt(){if(p.inv>0||state!=='play')return;
  else die();}
 function showMsg(t,s){document.getElementById('mt').textContent=t;document.getElementById('ms').textContent=s;
  document.getElementById('msg').style.display='flex';}
-const PHYS={accelWalk:0.187,accelRun:0.255,skidDecel:0.383,fric:0.187,airAccel:0.204,airFric:0.96,maxWalk:2.89,maxRun:4.76,gravRiseHold:0.45,gravRiseRel:1.15,gravFall:0.88,jumpVWalk:-11.2,jumpVRun:-12.2,fallMax:11.5};
+const PHYS={accelWalk:0.168,accelRun:0.230,skidDecel:0.345,fric:0.168,airAccel:0.184,airFric:0.96,maxWalk:2.60,maxRun:4.28,gravRiseHold:0.45,gravRiseRel:1.15,gravFall:0.88,jumpVWalk:-11.2,jumpVRun:-12.2,fallMax:11.5};
 let jumpHeldPrev=false;
 function updateFx(){
  for(const pt of parts){pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=(pt.grav!==undefined?pt.grav:0.25);
@@ -367,8 +452,8 @@ function update(){
  const crouch=(keys.ArrowDown||keys.KeyS)&&p.ground;
  p.crouching=crouch;
  if(crouch&&p.h>26){p.y+=p.h-26;p.h=26;}else if(!crouch&&p.h===26){const nh=p.big?56:42;p.y-=nh-26;p.h=nh;}
- const max=(AUTO?(cardSlice==='B'?3.8:3.57):(run?PHYS.maxRun:PHYS.maxWalk))*(p.starT>0?1.15:1);
- p.skid=p.ground&&Math.abs(p.vx)>1.87&&((left&&p.vx>0)||(right&&p.vx<0));
+ const max=(AUTO?(cardSlice==='B'?3.42:3.21):(run?PHYS.maxRun:PHYS.maxWalk))*(p.starT>0?1.15:1);
+ p.skid=p.ground&&Math.abs(p.vx)>1.68&&((left&&p.vx>0)||(right&&p.vx<0));
  if(p.ground){
   if(p.skid){p.vx+=p.vx>0?-PHYS.skidDecel:PHYS.skidDecel;if(Math.sign(p.vx)!==p.face&&Math.abs(p.vx)<PHYS.skidDecel)p.vx=0;}
   else if(left&&!crouch){p.vx-=run?PHYS.accelRun:PHYS.accelWalk;p.face=-1;}
@@ -388,7 +473,7 @@ function update(){
  if(p.jbuf>0&&p.coyote>0){const k=Math.min(1,Math.abs(p.vx)/PHYS.maxRun);
   p.vy=PHYS.jumpVWalk+(PHYS.jumpVRun-PHYS.jumpVWalk)*k;
   if(AUTO)p.vy=Math.min(p.vy,-11.8);
-  p.airMax=Math.max(PHYS.maxWalk,Math.abs(p.vx));if(AUTO)p.airMax=3.57;
+  p.airMax=Math.max(PHYS.maxWalk,Math.abs(p.vx));if(AUTO)p.airMax=(cardSlice==='B'?3.42:3.21);
   p.jbuf=0;p.coyote=0;sfx('jump');squash(0.90,1.14);dust(p.x+13,p.y+p.h,5,20);}
  jumpHeldPrev=jump;
  if(p.fireCd>0)p.fireCd--;
@@ -400,14 +485,14 @@ function update(){
  if(p.starT>0){p.starT--;if(frame%3===0)sparkle(p.x+13,p.y+p.h/2,'hsl('+(frame*9%360)+',95%,65%)',2);}
  const grav=p.vy<0?(jumpEff?PHYS.gravRiseHold:PHYS.gravRiseRel):PHYS.gravFall;
  p.vy=Math.min(PHYS.fallMax,p.vy+grav);
- if(AUTO&&p.ground&&p.vx<0.4&&frame>30){p.vy=-12.6;p.vx=2.6;p.airMax=3.8;p.autoHold=14;sfx('jump');} // auto step-up, never wall-locked
+ if(AUTO&&p.ground&&p.vx<0.4&&frame>30){p.vy=-12.6;p.vx=2.34;p.airMax=3.42;p.autoHold=14;sfx('jump');} // auto step-up, never wall-locked
  const wasGround=p.ground,fallV=p.vy;
  moveCollide(p,1,true);
  if(!wasGround&&p.ground&&fallV>4){ // landing squash + dust
   p.landT=fallV>9?9:6;squash(1.18,0.80);dust(p.x+13,p.y+p.h,fallV>9?8:4,26);
   if(fallV>9)sfx('land');}
- if(Math.abs(p.vx)>0.3&&p.ground){const cyc=Math.max(34,Math.min(66,16*Math.abs(p.vx)));p.anim+=Math.abs(p.vx)/cyc; // cycleDist px per full 2-step cycle: walk46 run66 (was 72/144 = foot-slide glide)
-  if(Math.abs(p.vx)>3.74&&frame%7===0)dust(p.x+13-p.face*12,p.y+p.h,1,8);}
+ if(Math.abs(p.vx)>0.3&&p.ground){const cyc=Math.max(34,Math.min(66,17.8*Math.abs(p.vx)));p.anim+=Math.abs(p.vx)/cyc; // cycleDist px per full 2-step cycle: walk46 run66 (coef 16->17.8 after -10% speed, stride px unchanged) (was 72/144 = foot-slide glide)
+  if(Math.abs(p.vx)>3.37&&frame%7===0)dust(p.x+13-p.face*12,p.y+p.h,1,8);}
  if(p.inv>0){p.inv--;if(p.inv%9===0)sparkle(p.x+13,p.y+p.h/2,'#ffffff',1);}
  if(p.y>ROWS*T+80)die();
  cam=Math.max(0,Math.min(Math.max(0,W*T-VW),p.x-VW*(AUTO?0.26:0.38)));
@@ -730,11 +815,13 @@ function draw(alpha){
   const grd=ctx.createLinearGradient(0,10*T,0,468);grd.addColorStop(0,'#4a2c17');grd.addColorStop(1,'#160c05');
   ctx.fillStyle=grd;ctx.fillRect(x,10*T,T,468-10*T);
   ctx.fillStyle='#e63c3c';ctx.fillRect(x,10*T,T,5);}}
- for(const t of tiles)drawTile(t);
- if(fgReady&&!AUTO&&LEVELS[levelIdx].dusk){const fw=560,fh=fw*fgImg.height/fgImg.width;
+ // 商店街横条作背景层：画在瓦片/角色之后，底边（人行道路缘）与地面线360对齐，
+ // 裁掉图底的马路部分，避免盖住土层、角色怪物腾空贴店铺。
+ if(fgReady&&!AUTO&&LEVELS[levelIdx].dusk){const fw=560,srcH=fgImg.height*0.92,fh=fw*srcH/fgImg.width;
   let ox=-(cam*0.85)%fw;if(ox>0)ox-=fw;
-  ctx.globalAlpha=0.92;for(let x=ox;x<VW;x+=fw)ctx.drawImage(fgImg,x,360-fh+36,fw,fh);
+  ctx.globalAlpha=0.95;for(let x=ox;x<VW;x+=fw)ctx.drawImage(fgImg,0,0,fgImg.width,srcH,x,360-fh,fw,fh);
   ctx.globalAlpha=1;}
+ for(const t of tiles)drawTile(t);
  for(const pl of plats){const x=pl.x-cam;ctx.fillStyle='#a5713f';ctx.fillRect(x,pl.y,pl.w,pl.h);
   ctx.fillStyle='#7ec850';ctx.fillRect(x,pl.y,pl.w,5);}
  for(const it of items)drawItem(it);
@@ -754,7 +841,7 @@ function loop(ts){requestAnimationFrame(loop);if(!lastTs)lastTs=ts;let dt=ts-las
 renderLevels();
 requestAnimationFrame(loop);
 // test hook
-window.__game={get p(){return p},get state(){return state},get lives(){return lives},
+window.__game={get p(){return p},get state(){return state},get lives(){return lives},set lives(v){lives=v},
  get cherries(){return cherries},get enemies(){return enemies},get items(){return items},
  get tiles(){return tiles},get parts(){return parts},get floats(){return floats},
  get muted(){return muted},get audioLog(){return audioLog},get frame(){return frame},
