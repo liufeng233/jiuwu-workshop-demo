@@ -9,11 +9,12 @@ canvas{image-rendering:pixelated;background:#8fd3f4;max-width:100vw;max-height:1
 .btn{position:absolute;bottom:18px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.6);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;z-index:5}
 #bl{left:16px}#br{left:96px}#bj{right:16px;width:76px;height:76px;background:rgba(230,60,60,.45)}
 #hud{position:absolute;top:10px;left:14px;color:#fff;font-weight:700;text-shadow:2px 2px 0 #0008;font-size:18px;z-index:5}
-#mode{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:8px}#mode a{color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.6);padding:6px 12px;border-radius:16px;text-decoration:none;font-size:14px;font-weight:700}
+#mode{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:8px}#mode a{color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.6);padding:6px 12px;border-radius:16px;text-decoration:none;font-size:14px;font-weight:700}
 #bm{position:absolute;top:10px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.6);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:7;cursor:pointer}
 #msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;background:rgba(0,0,0,.45);z-index:6;text-align:center}
 #msg h1{font-size:42px;margin:0 0 10px;text-shadow:3px 3px 0 #000}
 #msg button{font-size:20px;padding:10px 28px;border:0;border-radius:24px;background:#e63c3c;color:#fff;font-weight:700}
+@media (orientation:portrait){#wrap:after{content:"横屏玩更爽 →";position:absolute;bottom:96px;left:50%;transform:translateX(-50%);color:#fff;opacity:.75;font-size:14px;z-index:5}}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv" width="960" height="540"></canvas>
