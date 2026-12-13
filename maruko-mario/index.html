@@ -119,10 +119,38 @@ canvas{background:#8fd3f4;width:100vw;height:100dvh;display:block}
 @keyframes wmhop{from{margin-top:0}to{margin-top:-7px}}
 #wmFoot{margin-top:12px;display:flex;align-items:center;gap:14px;color:#6b421c;font-weight:900}
 #wmClose{width:52px;height:52px;border-radius:16px}
+
+/* v24 HUD: Gemini design gemini_hud_v24_portrait/landscape — left info two rows, right 2x2 icon grid, one grid both orientations */
+#hud{top:calc(10px + env(safe-area-inset-top));left:12px;height:42px;box-sizing:border-box;padding:0 14px;gap:10px;font-size:15px;border-radius:14px}
+#hud>span{white-space:nowrap}
+#hud>span+span{border-left:2px solid rgba(138,90,43,.35);padding-left:10px}
+#hudExtra:empty{display:none}
+#sign{top:calc(60px + env(safe-area-inset-top));left:12px;transform:none;width:118px;height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 6px;font-size:13.5px;letter-spacing:0;border-radius:12px;overflow:hidden}
+#energyBar{top:calc(60px + env(safe-area-inset-top));left:138px;width:170px;height:42px;box-sizing:border-box;padding:0 12px 0 8px;border-radius:14px}
+#energyBar .track{flex:1;width:auto;height:12px}
+#bm,#bp{top:calc(10px + env(safe-area-inset-top));width:42px;height:42px;border-radius:12px;box-sizing:border-box}
+#bp{right:12px}#bm{right:60px}
+#bm svg,#bp svg{width:24px;height:24px}
+#mode{top:calc(60px + env(safe-area-inset-top));left:auto;right:12px;transform:none;gap:6px}
+#mode button{width:42px;height:42px;border-radius:12px;background:linear-gradient(180deg,#f3d9a4,#dfae6b);border:3px solid #8a5a2b;box-shadow:0 4px 0 #6b421c,inset 0 0 0 2px #fff3d6;box-sizing:border-box}
+#mode button svg{width:22px;height:22px}
+#mode button svg path{fill:#6b421c}
+#modeAuto{color:#6b421c}
+#modeAuto.on{color:#fff}
+#mode #modeAuto svg{width:34px;height:34px}
+#modeAuto svg path{fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
+#modeAuto svg circle{fill:currentColor}
+#levels{display:none!important}
+@media (max-width:480px){
+ #hud{padding:0 11px;gap:8px;font-size:14px}
+ #hud>span+span{padding-left:8px}
+ #sign{width:108px;font-size:12.5px}
+ #energyBar{left:128px;width:calc(100vw - 128px - 112px);min-width:86px}
+}
 </style></head><body>
 <div id="wrap">
 <canvas id="cv" width="960" height="540"></canvas>
-<div id="mode"><button type="button" id="modeHome" aria-label="主页"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 L22 12 H19 V21 H14 V15 H10 V21 H5 V12 H2 Z"/></svg></button><button type="button" id="modeAuto" aria-label="自动跑" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#fff"/></svg></button></div><div id="hud"><span>🍒 ×<span id="hudCherry">0</span></span><span>❤️ ×<span id="hudLives">3</span></span><span id="hudStamp">★ 0/3</span><span id="hudExtra"></span></div><div id="sign"></div><div id="energyBar"><span class="face" id="energyFace"></span><div class="track"><div id="energyFill"></div></div></div><div id="levels"></div><div class="iconbtn" id="bm" aria-label="静音"></div><div class="iconbtn" id="bp" aria-label="暂停"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.4" height="16" rx="1.4"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.4"/></svg></div>
+<div id="mode"><button type="button" id="modeHome" aria-label="主页"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 L22 12 H19 V21 H14 V15 H10 V21 H5 V12 H2 Z"/></svg></button><button type="button" id="modeAuto" aria-label="自动跑" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="17.2" cy="3.8" r="2.7"/><path d="M15.6 6.6 L11.2 12.2 M14.6 8.2 L18.6 9.6 L17.2 12.8 M14.2 8.8 L10 10.6 L11.8 13.6 M11.2 12.2 L15.8 14.2 L15.2 20.8 M11.2 12.2 L7.2 14.8 L3.4 17.8"/></svg></button></div><div id="hud"><span>🍒 ×<span id="hudCherry">0</span></span><span>❤️ ×<span id="hudLives">3</span></span><span id="hudStamp">★ 0/3</span><span id="hudExtra"></span></div><div id="sign"></div><div id="energyBar"><span class="face" id="energyFace"></span><div class="track"><div id="energyFill"></div></div></div><div id="levels"></div><div class="iconbtn" id="bm" aria-label="静音"></div><div class="iconbtn" id="bp" aria-label="暂停"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.4" height="16" rx="1.4"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.4"/></svg></div>
 <div class="btn" id="bl" aria-label="左移"><svg viewBox="0 0 24 24"><path d="M17 3 L7 12 L17 21 L17 16 L12 12 L17 8 Z" fill="#fff3d6" stroke="#4a2a18" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="btn" id="bd" aria-label="蹲下"><svg viewBox="0 0 24 24"><path d="M3 7 L12 17 L21 7 L16 7 L12 12 L8 7 Z" fill="#fff3d6" stroke="#4a2a18" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="btn" id="br" aria-label="右移"><svg viewBox="0 0 24 24"><path d="M7 3 L17 12 L7 21 L7 16 L12 12 L7 8 Z" fill="#fff3d6" stroke="#4a2a18" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="btn" id="bj" aria-label="跳跃"><svg viewBox="0 0 24 24"><path d="M12 3 L20 12 H15 V18 H9 V12 H4 Z" fill="#fff8e6" stroke="#8f1d22" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="20.4" width="16" height="2.2" rx="1.1" fill="#fff8e6"/></svg></div>
 <div id="bsummon" aria-label="召唤伙伴"><div class="face" id="summonFace"></div></div><div id="msg"><h1 id="mt"></h1><p id="ms"></p><button id="msgbtn" onclick="msgAction()" aria-label="继续"><svg viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#fff8e6" stroke="#8f1d22" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
 
@@ -148,8 +176,11 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const T=36,ROWS=15;
 // CARD = entered via ?auto=1 card-slice demo (map/content/theme semantics, fixed at load
 // until a full level is started in-page). AUTO = auto-run control toggle, switchable
-// in-page at any time without reload, preserving level/position/state.
-let CARD=new URLSearchParams(location.search).has('auto'),AUTO=CARD;
+// in-page at any time without reload, preserving level/position/state. In a full level
+// AUTO only supplies straight-line walking along autoDir: the player keeps the
+// left/right/crouch/jump controls, left/right change autoDir, jumping stays manual
+// (button or tap). The CARD slice demo keeps the old hands-free rightward auto-run.
+let CARD=new URLSearchParams(location.search).has('auto'),AUTO=CARD,autoDir=1;
 // Responsive viewport: portrait shows ~10 tiles wide at readable size (not a 960px strip);
 // camY clips soil to 3 tiles (108px) so the ground line sits low, sky gets the height.
 let camY=0,VW=960,VH=540,scaleX=1,scaleY=1;
@@ -1020,7 +1051,7 @@ function build(){
 }
 let fireballs=[],balls=[];
 let boss=null,bossBalls=[],barrels=[],fwWarn=[];
-function spawn(){p={x:2*T,y:8*T,w:26,h:42,vx:0,vy:0,face:1,big:false,ground:false,coyote:0,jbuf:0,inv:0,anim:0,
+function spawn(){autoDir=1;p={x:2*T,y:8*T,w:26,h:42,vx:0,vy:0,face:1,big:false,ground:false,coyote:0,jbuf:0,inv:0,anim:0,
  sqx:1,sqy:1,landT:0,hurtT:0,growT:0,shrinkT:0,dustT:0,skid:false,curry:false,starT:0,fireCd:0};
  if(checkpointX!==null&&!CARD){p.x=checkpointX;if(checkpointY!==null)p.y=checkpointY;}}
 function squash(sx,sy){/* v4: no procedural squash-stretch (twitch source) */}
@@ -1029,12 +1060,13 @@ function reset(full){build();fireballs=[];balls=[];partner=null;partnerShots=[];
 lives=save.lives>0?save.lives:3;cherries=save.cherries||0;
 energy=CARD?135:0;
 reset(false);
-addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();
+function steerAuto(code){if(AUTO&&!CARD){if(code==='ArrowLeft'||code==='KeyA')autoDir=-1;else if(code==='ArrowRight'||code==='KeyD')autoDir=1;}} // latch on press, a tap shorter than one frame still steers
+addEventListener('keydown',e=>{keys[e.code]=true;steerAuto(e.code);if(['ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();
  if(e.code==='KeyM'&&!e.repeat)setMuted(!muted);
  if((e.code==='KeyE'||e.code==='KeyC')&&!e.repeat)summonPartner();});
 addEventListener('keyup',e=>keys[e.code]=false);
 function bind(id,code){const el=document.getElementById(id);
- const on=e=>{e.preventDefault();keys[code]=true;el.classList.add('on');},off=e=>{e.preventDefault();keys[code]=false;el.classList.remove('on');};
+ const on=e=>{e.preventDefault();keys[code]=true;steerAuto(code);el.classList.add('on');},off=e=>{e.preventDefault();keys[code]=false;el.classList.remove('on');};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
 document.getElementById('bsummon').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();summonPartner();});
 bind('bl','ArrowLeft');bind('br','ArrowRight');bind('bd','ArrowDown');bind('bj','Space');
@@ -1132,9 +1164,10 @@ function syncModeUI(){
  const ma=document.getElementById('modeAuto');
  if(ma){ma.classList.toggle('on',AUTO);ma.setAttribute('aria-pressed',AUTO?'true':'false');}
  const show=(id,on)=>{const el=document.getElementById(id);if(el)el.style.display=on?'':'none';};
- for(const id of ['bl','br','bd','bj'])show(id,!AUTO); // touch controls only in manual
+ for(const id of ['bl','br','bd','bj'])show(id,!CARD||!AUTO); // full-level auto keeps controls; only card demo hides them
  show('bp',!CARD||!AUTO);show('bsummon',!CARD||!AUTO);show('sign',!CARD);}
 function setAuto(on){AUTO=!!on;
+ if(AUTO&&p)autoDir=p.face<0?-1:1; // keep walking the way she already faces
  for(const k of ['ArrowLeft','ArrowRight','ArrowDown','KeyA','KeyD','KeyS','Space'])keys[k]=false;
  if(p)p.autoHold=0;
  syncModeUI();}
@@ -1359,10 +1392,14 @@ function update(){
    else{build();spawn();cherries=cherriesCp;energy=CARD?135:0;partner=null;partnerShots=[];cam=Math.max(0,p.x-300);state='play';}}
   return;}
  if(state!=='play')return;
- const left=!AUTO&&(keys.ArrowLeft||keys.KeyA),right=AUTO||keys.ArrowRight||keys.KeyD;
+ const inLeft=keys.ArrowLeft||keys.KeyA,inRight=keys.ArrowRight||keys.KeyD;
+ const cardDemo=CARD&&AUTO; // card slice: hands-free rightward demo
+ if(AUTO&&!CARD){if(inLeft)autoDir=-1;else if(inRight)autoDir=1;} // player steers auto-walk
+ const left=cardDemo?false:(AUTO?autoDir<0:inLeft);
+ const right=cardDemo?true:(AUTO?autoDir>0:inRight);
  const run=keys.ShiftLeft||keys.ShiftRight||AUTO;
  const jump=keys.Space||keys.ArrowUp||keys.KeyW;
- const crouch=!AUTO&&(keys.ArrowDown||keys.KeyS)&&p.ground;
+ const crouch=(!cardDemo&&(keys.ArrowDown||keys.KeyS)&&p.ground);
  p.crouching=crouch;
  if(crouch&&p.h>26){p.y+=p.h-26;p.h=26;}else if(!crouch&&p.h===26){const nh=p.big?56:42;p.y-=nh-26;p.h=nh;}
  const max=(AUTO?(cardSlice==='B'?3.15:2.95):(run?PHYS.maxRun:PHYS.maxWalk))*(p.starT>0?1.15:1);
@@ -1383,7 +1420,7 @@ function update(){
  p.vx=Math.max(-cap,Math.min(cap,p.vx));
  if(p.skid&&frame%4===0)dust(p.x+13+p.face*10,p.y+p.h,2,10);
  if(p.ground)p.coyote=7;else if(p.coyote>0)p.coyote--;
- if(jump&&!jumpHeldPrev){p.jbuf=8;if(AUTO)p.autoHold=11;}else if(p.jbuf>0)p.jbuf--;
+ if(jump&&!jumpHeldPrev){p.jbuf=8;if(cardDemo)p.autoHold=11;}else if(p.jbuf>0)p.jbuf--; // full-level jump height is player-held (tap sets autoHold in cardTap)
  const jumpEff=jump||(AUTO&&p.autoHold>0);if(p.autoHold>0)p.autoHold--;
  const beltPrev=p.belt||0;
  if(p.jbuf>0&&p.coyote>0){const k=Math.min(1,Math.abs(p.vx)/PHYS.maxRun);
@@ -1402,7 +1439,7 @@ function update(){
  if(p.starT>0){p.starT--;if(frame%3===0)sparkle(p.x+13,p.y+p.h/2,'hsl('+(frame*9%360)+',95%,65%)',2);}
  const grav=p.vy<0?((jumpEff||p.springT>0)?PHYS.gravRiseHold:PHYS.gravRiseRel):PHYS.gravFall;if(p.springT>0)p.springT--;
  p.vy=Math.min(PHYS.fallMax,p.vy+grav);
- if(AUTO&&p.ground&&p.vx<0.4&&frame>30){p.vy=-10.71;p.vx=2.15;p.airMax=3.15;p.autoHold=14;sfx('jump');} // auto step-up, never wall-locked
+ if(cardDemo&&p.ground&&p.vx<0.4&&frame>30){p.vy=-10.71;p.vx=2.15;p.airMax=3.15;p.autoHold=14;sfx('jump');} // card demo step-up only; full-level auto waits for player jump/reverse
  const wasGround=p.ground,fallV=p.vy;
  for(const pl of plats)pl.standing=false;for(const f of fragiles)f.touch=false;p.belt=0;
  moveCollide(p,1,true);
@@ -1413,7 +1450,7 @@ function update(){
   if(Math.abs(p.vx)>3.10&&frame%7===0)dust(p.x+13-p.face*12,p.y+p.h,1,8);}
  if(p.inv>0){p.inv--;if(p.inv%9===0)sparkle(p.x+13,p.y+p.h/2,'#ffffff',1);}
  if(p.y>ROWS*T+80)die();
- cam=Math.max(0,Math.min(Math.max(0,W*T-VW),p.x-VW*(AUTO?0.26:0.38)));
+ cam=Math.max(0,Math.min(Math.max(0,W*T-VW),p.x-VW*(AUTO?(autoDir<0&&!CARD?0.74:0.26):0.38))); // look ahead in auto-walk direction
  for(const pl of plats){
   if(pl.kind==='flow'){pl.x+=pl.vx;pl.dx=pl.vx;
    if(pl.vx>0&&pl.x>pl.x1){pl.x=pl.x0+(pl.x-pl.x1);pl.dx=0;}
@@ -2000,5 +2037,5 @@ window.__game={get p(){return p},get state(){return state},get lives(){return li
  get cherries(){return cherries},get enemies(){return enemies},get items(){return items},
  get tiles(){return tiles},get parts(){return parts},get floats(){return floats},
  get muted(){return muted},get audioLog(){return audioLog},get frame(){return frame},
- keys,reset,sfx,setMuted,hurt,playerFrame,get levelIdx(){return levelIdx},setLevel(i){CARD=false;AUTO=false;levelIdx=i;MAP=LEVELS[i].map;W=Math.max(...MAP.map(r=>r.length));checkpointX=null;checkpointY=null;syncModeUI();reset(false);renderLevels();},get fireballs(){return fireballs},get balls(){return balls},get save(){return save},get runStamps(){return runStamps},get checkpointX(){return checkpointX},get checkpointY(){return checkpointY},get cherries(){return cherries},set cherries(v){cherries=v},get cherriesCp(){return cherriesCp},get tiles(){return tiles},get enemies(){return enemies},get items(){return items},die,get plats(){return plats},get fragiles(){return fragiles},get lanterns(){return lanterns},get boss(){return boss},bossHit,get energy(){return energy},set energy(v){energy=v},get partner(){return partner},summonPartner,gainEnergy,partnerDef,get entryOpen(){return entryOpen},get AUTO(){return AUTO},get CARD(){return CARD},setAuto,syncModeUI,get uiPaused(){return uiPaused},startGame,showEntry,showWorldMap,hideWorldMap,gotoLevel,get wmWorld(){return wmWorld}};
+ keys,reset,sfx,setMuted,hurt,playerFrame,get levelIdx(){return levelIdx},setLevel(i){CARD=false;AUTO=false;levelIdx=i;MAP=LEVELS[i].map;W=Math.max(...MAP.map(r=>r.length));checkpointX=null;checkpointY=null;syncModeUI();reset(false);renderLevels();},get fireballs(){return fireballs},get balls(){return balls},get save(){return save},get runStamps(){return runStamps},get checkpointX(){return checkpointX},get checkpointY(){return checkpointY},get cherries(){return cherries},set cherries(v){cherries=v},get cherriesCp(){return cherriesCp},get tiles(){return tiles},get enemies(){return enemies},get items(){return items},die,get plats(){return plats},get fragiles(){return fragiles},get lanterns(){return lanterns},get boss(){return boss},bossHit,get energy(){return energy},set energy(v){energy=v},get partner(){return partner},summonPartner,gainEnergy,partnerDef,get entryOpen(){return entryOpen},get AUTO(){return AUTO},get CARD(){return CARD},get autoDir(){return autoDir},setAuto,syncModeUI,get uiPaused(){return uiPaused},startGame,showEntry,showWorldMap,hideWorldMap,gotoLevel,get wmWorld(){return wmWorld}};
 </script></body></html>
